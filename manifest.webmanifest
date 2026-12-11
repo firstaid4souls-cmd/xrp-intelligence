@@ -1,0 +1,10 @@
+{
+  "name": "XRP Intelligence",
+  "short_name": "XRP Intel",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080e1a",
+  "theme_color": "#080e1a",
+  "description": "Független XRP piaci és XRPL adatdashboard",
+  "icons": []
+}

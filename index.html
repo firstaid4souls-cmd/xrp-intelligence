@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f1d"><meta name="description" content="XRP Intelligence – független, adatvezérelt XRP piaci és XRPL dashboard.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>XRP Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#080e1a;--panel:#101a2b;--panel2:#142238;--line:#25364f;--muted:#91a4bd;--txt:#edf4ff;--green:#32d49a;--red:#ff667d;--amber:#f4bd55;--blue:#6caeff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#193455 0%,var(--bg) 50%);color:var(--txt);font:15px system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:18px 16px 12px;position:sticky;top:0;background:#080e1aee;backdrop-filter:blur(14px);z-index:5;border-bottom:1px solid #1d2b40}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{font-size:18px;letter-spacing:1.5px;margin:0;font-weight:800}.brand small{color:var(--muted);font-size:10px;letter-spacing:1.7px}.live{font-size:10px;color:var(--green);border:1px solid #24654f;padding:5px 8px;border-radius:20px}
+main{max-width:900px;margin:auto;padding:14px 14px 92px}.hero{background:linear-gradient(135deg,#132943,#101a2b 65%);border:1px solid #29415e;border-radius:20px;padding:18px;margin-bottom:12px}
+.kicker{font-size:10px;letter-spacing:1.5px;color:var(--muted);font-weight:700}.price{font-size:38px;font-weight:800;letter-spacing:-1.5px;margin:5px 0}.change{font-size:13px;font-weight:700}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:15px;padding:14px;min-width:0}.card .label{font-size:11px;color:var(--muted);margin-bottom:8px}.value{font-size:20px;font-weight:750;overflow-wrap:anywhere}.sub{font-size:11px;color:var(--muted);margin-top:5px}
+.section{font-size:14px;margin:22px 2px 9px;font-weight:800;letter-spacing:.3px}.wide{grid-column:1/-1}.bar{height:7px;background:#25364f;border-radius:8px;overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--green);width:0}
+.tabs{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}.tabs button{white-space:nowrap;border:1px solid var(--line);background:#101a2b;color:var(--muted);padding:9px 12px;border-radius:20px;font-weight:650}.tabs button.active{background:#1b3a5b;color:#fff;border-color:#4274a8}
+.panel{display:none}.panel.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #213047}.row:last-child{border:0}.row strong{font-size:13px;text-align:right}.tag{font-size:10px;border-radius:20px;padding:4px 7px;background:#25364f;color:#b8c9dd}.good{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--amber)}
+button.action{background:#1c4268;border:1px solid #35638f;color:#fff;padding:10px 13px;border-radius:11px;font-weight:700}
+.notice{border:1px solid #5b4926;background:#2a2317;color:#f4d59b;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;margin:12px 0}
+.source{font-size:10px;color:#8094ae;line-height:1.5}.footer{margin-top:22px;text-align:center;color:#71849e;font-size:10px;line-height:1.6}
+canvas{width:100%;height:145px;display:block}.listitem{padding:12px 0;border-bottom:1px solid #213047}.listitem b{font-size:13px}.listitem p{font-size:12px;color:var(--muted);margin:5px 0}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{padding:24px}.price{font-size:48px}}
+</style></head>
+<body>
+<header><div class="brand"><div><h1>XRP INTELLIGENCE</h1><small>INDEPENDENT MARKET & LEDGER MONITOR</small></div><span class="live" id="liveState">● INDÍTÁS</span></div></header>
+<main>
+<div class="hero">
+ <div class="kicker">XRP / USD · SPOT PIAC</div><div class="price" id="xrpPrice">—</div>
+ <div class="change" id="xrpChange">Adatok betöltése…</div>
+ <div class="sub" id="updated">Frissítés: —</div>
+ <div class="grid">
+  <div><div class="kicker">XRP / BTC</div><div class="value" id="xrpbtc">—</div></div>
+  <div><div class="kicker">XRP 24H FORGALOM</div><div class="value" id="volume">—</div></div>
+ </div>
+</div>
+<div class="tabs" id="tabs">
+<button class="active" data-tab="overview">Áttekintés</button><button data-tab="market">Piac</button><button data-tab="derivatives">Derivatívák</button><button data-tab="ledger">XRPL</button><button data-tab="fundamentals">Fundamentumok</button><button data-tab="news">Hírek & források</button>
+</div>
+<section class="panel active" id="overview">
+ <div class="grid">
+  <div class="card"><div class="label">BTC / USD</div><div class="value" id="btcPrice">—</div><div class="sub" id="btcChange">—</div></div>
+  <div class="card"><div class="label">XRP / BTC relatív ár</div><div class="value" id="relative">—</div><div class="sub">Binance spot</div></div>
+  <div class="card"><div class="label">XRP piaci volumen</div><div class="value" id="quoteVol">—</div><div class="sub">24 órás USDT-forgalom</div></div>
+  <div class="card"><div class="label">XRP futures open interest</div><div class="value" id="oi">—</div><div class="sub" id="oiTime">Binance USDⓈ-M</div></div>
+  <div class="card"><div class="label">Funding rate</div><div class="value" id="funding">—</div><div class="sub">XRPUSDT perpetual</div></div>
+  <div class="card"><div class="label">XRPL ledger</div><div class="value" id="ledgerIndex">—</div><div class="sub" id="ledgerTime">Szerverállapot</div></div>
+ </div>
+ <div class="card"><div class="label">BTC-hez viszonyított mozgás – gyors ellenőrzés</div><div id="marketRead" class="value" style="font-size:16px">Adatokra vár…</div><p class="sub">A rövid távú együttmozgás nem bizonyít ok-okozati kapcsolatot. A teljes korrelációszámításhoz historikus idősor szükséges.</p></div>
+</section>
+<section class="panel" id="market">
+ <div class="section">SPOT PIACI ADATOK</div><div class="card">
+  <div class="row"><span>XRP/USDT ár</span><strong id="mPrice">—</strong></div>
+  <div class="row"><span>24 órás változás</span><strong id="mChange">—</strong></div>
+  <div class="row"><span>24 órás XRP-volumen</span><strong id="mBaseVol">—</strong></div>
+  <div class="row"><span>24 órás USDT-forgalom</span><strong id="mQuoteVol">—</strong></div>
+  <div class="row"><span>XRP/BTC árfolyam</span><strong id="mRatio">—</strong></div>
+  <div class="row"><span>Bid / Ask</span><strong id="spread">—</strong></div>
+  <div class="row"><span>Spread</span><strong id="spreadPct">—</strong></div>
+ </div>
+ <div class="section">ÉRTELMEZÉSI SZEMPONTOK</div><div class="card"><p class="sub">Az árfolyamemelkedés önmagában nem bizonyít új, fundamentális spotkeresletet. Vizsgáld együtt a spotforgalmat, a taker buy/sell adatokat, az order book mélységét és a derivatív pozicionálást.</p></div>
+</section>
+<section class="panel" id="derivatives">
+ <div class="section">BINANCE USDⓈ-M PERPETUAL</div><div class="card">
+  <div class="row"><span>Open interest (XRP)</span><strong id="dOI">—</strong></div>
+  <div class="row"><span>Open interest értéke (becsült USDT)</span><strong id="dOIValue">—</strong></div>
+  <div class="row"><span>Aktuális funding rate</span><strong id="dFunding">—</strong></div>
+  <div class="row"><span>Következő funding</span><strong id="dNextFunding">—</strong></div>
+ </div>
+ <div class="notice">Az OI önmagában nem mutatja meg, hogy long vagy short pozíciók dominálnak. Minden nyitott kontraktusnak van vevője és eladója. A funding és az árfolyam együtt értelmezendő.</div>
+ <div class="section">JELENLEGI ÉRTELMEZÉS</div><div class="card" id="derivRead">Derivatív adatok betöltése…</div>
+ <p class="source">Forrás: Binance nyilvános USDⓈ-M Futures REST API. A hozzáférés régiótól, hálózattól és API-korlátoktól függhet.</p>
+</section>
+<section class="panel" id="ledger">
+ <div class="section">XRP LEDGER – HÁLÓZATI ÁLLAPOT</div><div class="grid">
+  <div class="card"><div class="label">Ledger index</div><div class="value" id="lIndex">—</div></div>
+  <div class="card"><div class="label">Szerver állapota</div><div class="value" id="lStatus">—</div></div>
+  <div class="card"><div class="label">Ledger-zárási idő</div><div class="value" id="lClose">—</div></div>
+  <div class="card"><div class="label">Szerver verzió</div><div class="value" id="lVersion">—</div></div>
+ </div>
+ <div class="notice">A szerverállapot nem azonos a teljes hálózat decentralizáltságának vagy használatának mérésével. Ez a verzió a nyilvános XRPL JSON-RPC server_info válaszát olvassa.</div>
+ <div class="section">KÖVETKEZŐ ADATMODULOK</div><div class="card">
+  <div class="row"><span>Napi sikeres fizetések</span><strong class="tag">Későbbi bővítés</strong></div>
+  <div class="row"><span>Aktív címek / új számlák</span><strong class="tag">Későbbi bővítés</strong></div>
+  <div class="row"><span>DEX / AMM volumen</span><strong class="tag">Későbbi bővítés</strong></div>
+  <div class="row"><span>Escrow / kínálatmozgás</span><strong class="tag">Későbbi bővítés</strong></div>
+ </div>
+</section>
+<section class="panel" id="fundamentals">
+ <div class="section">INTÉZMÉNYI ÉS FUNDAMENTÁLIS FIGYELŐ</div><div class="card">
+  <div class="row"><span>Spot XRP ETF nettó flow</span><strong class="tag">Nincs bekötött ingyenes feed</strong></div>
+  <div class="row"><span>ETF kezelt vagyon (AUM)</span><strong class="tag">Kézi ellenőrzés</strong></div>
+  <div class="row"><span>RLUSD kínálat / XRPL részesedés</span><strong class="tag">Következő integráció</strong></div>
+  <div class="row"><span>XRPL tokenizált RWA</span><strong class="tag">Következő integráció</strong></div>
+  <div class="row"><span>Ripple vállalati partnerségek</span><strong class="tag">Hivatalos hírek</strong></div>
+  <div class="row"><span>Escrow-felszabadítás / visszazárás</span><strong class="tag">Ledger-elemzés szükséges</strong></div>
+ </div>
+ <div class="section">KÖTELEZŐ ÉRTELMEZÉSI SZABÁLYOK</div><div class="card">
+  <p class="sub">• Ripple-partnerség nem automatikusan XRP-kereslet.</p><p class="sub">• RLUSD-forgalom nem automatikusan XRP-vásárlás.</p><p class="sub">• Escrow-felszabadítás nem automatikusan piaci eladás.</p><p class="sub">• ETF AUM-változás nem azonos a nettó tőkebeáramlással.</p><p class="sub">• Tranzakciószám nem egyenlő gazdasági hasznossággal.</p>
+ </div>
+</section>
+<section class="panel" id="news">
+ <div class="section">ELSŐDLEGES ADATFORRÁSOK</div><div class="card">
+  <div class="listitem"><b>XRPL hivatalos dokumentáció</b><p>Protokoll, JSON-RPC, ledger és hálózati módszerek.</p><a href="https://xrpl.org/docs" target="_blank" rel="noopener">xrpl.org/docs ↗</a></div>
+  <div class="listitem"><b>Binance spot API</b><p>Ár, 24 órás ticker, könyv és gyertyák.</p><a href="https://developers.binance.com/docs/binance-spot-api-docs" target="_blank" rel="noopener">API dokumentáció ↗</a></div>
+  <div class="listitem"><b>Binance Futures API</b><p>Open interest, funding és futures piaci adatok.</p><a href="https://developers.binance.com/docs/derivatives/usds-margined-futures/market-data/rest-api" target="_blank" rel="noopener">API dokumentáció ↗</a></div>
+  <div class="listitem"><b>Ripple hivatalos oldal</b><p>Vállalati közlemények és XRP Markets Report.</p><a href="https://ripple.com/" target="_blank" rel="noopener">ripple.com ↗</a></div>
+  <div class="listitem"><b>SEC</b><p>Hivatalos szabályozási beadványok és döntések.</p><a href="https://www.sec.gov/" target="_blank" rel="noopener">sec.gov ↗</a></div>
+  <div class="listitem"><b>XRPScan / Bithomp</b><p>Hálózati tranzakciók és címek – ellenőrző felületek.</p><a href="https://xrpscan.com/" target="_blank" rel="noopener">XRPScan ↗</a> · <a href="https://bithomp.com/" target="_blank" rel="noopener">Bithomp ↗</a></div>
+ </div>
+ <div class="section">ADATMINŐSÉG</div><div class="card"><p class="sub">Minden adat mellett a forrást és a frissítési időt kell figyelembe venni. Ha egy szolgáltatás nem válaszol, az alkalmazás nem helyettesíti a hiányzó adatot kitalált értékkel. A jelenlegi kiadás nem szolgáltat ETF-flow, tőzsdei tartalék, whale-flow vagy teljes XRPL-aktivitási adatot.</p></div>
+</section>
+<div style="display:flex;gap:8px;align-items:center;justify-content:center;margin-top:18px"><button class="action" id="refresh">↻ Frissítés most</button><span class="source" id="refreshStatus">Automatikus frissítés: 60 mp</span></div>
+<div class="footer">XRP INTELLIGENCE · BETA 1.0<br>Tájékoztató és elemző eszköz, nem befektetési tanács. Az adatok késhetnek, hiányosak lehetnek.</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=(n,d=4)=>Number(n).toLocaleString('hu-HU',{maximumFractionDigits:d});
+const money=(n,d=4)=>'$'+Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const set=(id,v)=>{if($(id))$(id).textContent=v};
+async function get(url,opts={}){const r=await fetch(url,{...opts,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return r.json()}
+async function refresh(){
+ set('liveState','● FRISSÍTÉS');set('refreshStatus','Adatok lekérése…');
+ let x,b,book,oi,pr,ledger;
+ const tasks=await Promise.allSettled([
+  get('https://api.binance.com/api/v3/ticker/24hr?symbol=XRPUSDT'),
+  get('https://api.binance.com/api/v3/ticker/24hr?symbol=BTCUSDT'),
+  get('https://api.binance.com/api/v3/ticker/price?symbol=XRPBTC'),
+  get('https://api.binance.com/api/v3/ticker/bookTicker?symbol=XRPUSDT'),
+  get('https://fapi.binance.com/fapi/v1/openInterest?symbol=XRPUSDT'),
+  get('https://fapi.binance.com/fapi/v1/premiumIndex?symbol=XRPUSDT'),
+  fetch('https://xrplcluster.com/',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({method:'server_info',params:[{}]})}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()})
+ ]);
+ const val=i=>tasks[i].status==='fulfilled'?tasks[i].value:null;
+ x=val(0);b=val(1);const ratio=val(2),bk=val(3);oi=val(4);pr=val(5);ledger=val(6);
+ if(x){
+  const p=+x.lastPrice,ch=+x.priceChangePercent;
+  set('xrpPrice',money(p,5));set('xrpChange',(ch>=0?'▲ ':'▼ ')+fmt(Math.abs(ch),2)+'% · 24 óra');
+  $('xrpChange').className='change '+(ch>=0?'good':'bad');
+  set('volume',fmt(+x.volume,0)+' XRP');set('quoteVol',money(+x.quoteVolume,0));
+  set('mPrice',money(p,6));set('mChange',(ch>=0?'+':'')+fmt(ch,2)+'%');
+  set('mBaseVol',fmt(+x.volume,0)+' XRP');set('mQuoteVol',money(+x.quoteVolume,0));
+ }
+ if(b){const ch=+b.priceChangePercent;set('btcPrice',money(+b.lastPrice,2));set('btcChange',(ch>=0?'+':'')+fmt(ch,2)+'% · 24 óra')}
+ if(ratio){set('xrpbtc',Number(ratio.price).toFixed(8));set('relative',Number(ratio.price).toFixed(8));set('mRatio',Number(ratio.price).toFixed(8))}
+ if(bk){const bid=+bk.bidPrice,ask=+bk.askPrice,sp=ask-bid;set('spread',fmt(bid,6)+' / '+fmt(ask,6));set('spreadPct',fmt(sp/((bid+ask)/2)*100,4)+'%')}
+ if(oi&&x){const amount=+oi.openInterest,usd=amount*+x.lastPrice;set('oi',fmt(amount,0)+' XRP');set('dOI',fmt(amount,0)+' XRP');set('dOIValue',money(usd,0));set('oiTime','Lekérve: '+new Date(oi.time).toLocaleTimeString('hu-HU'))}
+ if(pr){const f=+pr.lastFundingRate;set('funding',(f*100).toFixed(5)+'%');set('dFunding',(f*100).toFixed(5)+'%');set('dNextFunding',new Date(+pr.nextFundingTime).toLocaleString('hu-HU'));set('derivRead',f>0.0003?'Pozitív funding: a long pozíciók fizetnek a shortoknak. A túl magas érték túlzsúfolt long oldalra utalhat.':f< -0.0003?'Negatív funding: a short pozíciók fizetnek a longoknak. A túl negatív érték túlzsúfolt short oldalra utalhat.':'A funding jelenleg közel semleges tartományban van. Ez önmagában nem irányjelzés.')}
+ if(ledger?.result){const r=ledger.result.info||ledger.result;const l=r.validated_ledger||{};set('ledgerIndex',fmt(l.seq||r.complete_ledgers||0,0));set('lIndex',fmt(l.seq||0,0));set('lStatus',r.server_state||'Elérhető');set('lVersion',r.build_version||'—');set('lClose',l.close_time?new Date((+l.close_time+946684800)*1000).toLocaleTimeString('hu-HU'):'—');set('ledgerTime','Válasz: '+new Date().toLocaleTimeString('hu-HU'))}
+ if(x&&b){const a=+x.priceChangePercent,c=+b.priceChangePercent;let msg='Az XRP és a BTC hasonló irányban mozog a 24 órás ablakban.';if(Math.abs(a-c)>3)msg='Az XRP 24 órás teljesítménye érdemben eltér a BTC-étől. Ez rövid távú relatív eltérés, nem bizonyított önálló kereslet.';else if(a>c+0.5)msg='Az XRP felülteljesíti a BTC-t a 24 órás ablakban. Spotadatokkal ellenőrizd, hogy valódi kereslet áll-e mögötte.';else if(a<c-0.5)msg='Az XRP alulteljesíti a BTC-t a 24 órás ablakban.';set('marketRead',msg)}
+ const ok=tasks.filter(t=>t.status==='fulfilled').length;
+ set('liveState',ok>=5?'● KAPCSOLAT OK':'● RÉSZLEGES ADAT');
+ set('updated','Frissítve: '+new Date().toLocaleString('hu-HU'));
+ set('refreshStatus',ok+'/7 adatforrás elérhető · 60 mp frissítés');
+}
+document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');$(btn.dataset.tab).classList.add('active')}));
+$('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,60000);
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script></body></html>
