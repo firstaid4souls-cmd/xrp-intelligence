@@ -35,7 +35,7 @@ canvas{width:100%;height:145px;display:block}.listitem{padding:12px 0;border-bot
  </div>
 </div>
 <div class="tabs" id="tabs">
-<button class="active" data-tab="overview">Áttekintés</button><button data-tab="market">Piac</button><button data-tab="derivatives">Derivatívák</button><button data-tab="ledger">XRPL</button><button data-tab="fundamentals">Fundamentumok</button><button data-tab="news">Hírek & források</button>
+<button class="active" data-tab="overview">Áttekintés</button><button data-tab="market">Piac</button><button data-tab="derivatives">Derivatívák</button><button data-tab="ledger">XRPL</button><button data-tab="macro">US makró</button><button data-tab="fundamentals">Fundamentumok</button><button data-tab="news">Hírek & források</button>
 </div>
 <section class="panel active" id="overview">
  <div class="grid">
@@ -85,6 +85,36 @@ canvas{width:100%;height:145px;display:block}.listitem{padding:12px 0;border-bot
   <div class="row"><span>DEX / AMM volumen</span><strong class="tag">Későbbi bővítés</strong></div>
   <div class="row"><span>Escrow / kínálatmozgás</span><strong class="tag">Későbbi bővítés</strong></div>
  </div>
+</section>
+<section class="panel" id="macro">
+ <div class="section">US MACRO INTELLIGENCE · FRED</div>
+ <div class="notice">Ez a modul az amerikai makrokörnyezetet figyeli XRP-szempontból. A FRED-adatok hivatalos idősorok; a legfrissebb megfigyelés dátuma nem feltétlenül a lekérés napja. A várakozási/elemzői konszenzus-adatokat a FRED önmagában nem szolgáltatja.</div>
+ <div class="card">
+  <div class="label">FRED API-kulcs – csak ezen az eszközön</div>
+  <input id="fredKey" type="password" autocomplete="off" placeholder="Illeszd be a FRED API-kulcsodat" style="width:100%;padding:12px;border-radius:10px;border:1px solid #354b68;background:#091322;color:#edf4ff;margin:6px 0">
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="action" id="saveFred">Kulcs mentése ezen a telefonon</button><button class="action" id="clearFred" style="background:#342331;border-color:#694050">Kulcs törlése</button><span class="source" id="fredKeyState">Nincs beállítva</span></div>
+  <p class="source">A kulcs a böngésző helyi tárhelyére kerül, nem része a GitHub-kódnak. Ne oszd meg másokkal; ha a kulcs korábban nyilvánosságra került, a FRED-fiókban cseréld le.</p>
+ </div>
+ <div class="section">MAKROGAZDASÁGI MUTATÓK</div>
+ <div class="grid" id="macroGrid">
+  <div class="card"><div class="label">Fed funds effektív kamat</div><div class="value" id="fred_FEDFUNDS">—</div><div class="sub" id="fred_FEDFUNDS_sub">FEDFUNDS · betöltésre vár</div></div>
+  <div class="card"><div class="label">CPI infláció (év/év)</div><div class="value" id="fred_CPIAUCSL">—</div><div class="sub" id="fred_CPIAUCSL_sub">CPIAUCSL · betöltésre vár</div></div>
+  <div class="card"><div class="label">Core CPI (év/év)</div><div class="value" id="fred_CPILFESL">—</div><div class="sub" id="fred_CPILFESL_sub">CPILFESL · betöltésre vár</div></div>
+  <div class="card"><div class="label">PCE infláció (év/év)</div><div class="value" id="fred_PCEPI">—</div><div class="sub" id="fred_PCEPI_sub">PCEPI · betöltésre vár</div></div>
+  <div class="card"><div class="label">Core PCE (év/év)</div><div class="value" id="fred_PCEPILFE">—</div><div class="sub" id="fred_PCEPILFE_sub">PCEPILFE · betöltésre vár</div></div>
+  <div class="card"><div class="label">PPI termelői árindex</div><div class="value" id="fred_PPIACO">—</div><div class="sub" id="fred_PPIACO_sub">PPIACO · betöltésre vár</div></div>
+  <div class="card"><div class="label">Munkanélküliségi ráta</div><div class="value" id="fred_UNRATE">—</div><div class="sub" id="fred_UNRATE_sub">UNRATE · betöltésre vár</div></div>
+  <div class="card"><div class="label">Nem mezőgazdasági foglalkoztatás</div><div class="value" id="fred_PAYEMS">—</div><div class="sub" id="fred_PAYEMS_sub">PAYEMS · betöltésre vár</div></div>
+  <div class="card"><div class="label">Heti munkanélküli kérelmek</div><div class="value" id="fred_ICSA">—</div><div class="sub" id="fred_ICSA_sub">ICSA · betöltésre vár</div></div>
+  <div class="card"><div class="label">JOLTS álláshelyek</div><div class="value" id="fred_JTSJOL">—</div><div class="sub" id="fred_JTSJOL_sub">JTSJOL · betöltésre vár</div></div>
+  <div class="card"><div class="label">GDP (nominális, milliárd USD)</div><div class="value" id="fred_GDP">—</div><div class="sub" id="fred_GDP_sub">GDP · betöltésre vár</div></div>
+  <div class="card"><div class="label">2 éves amerikai hozam</div><div class="value" id="fred_DGS2">—</div><div class="sub" id="fred_DGS2_sub">DGS2 · betöltésre vár</div></div>
+  <div class="card"><div class="label">10 éves amerikai hozam</div><div class="value" id="fred_DGS10">—</div><div class="sub" id="fred_DGS10_sub">DGS10 · betöltésre vár</div></div>
+  <div class="card"><div class="label">Fed mérleg (millió USD)</div><div class="value" id="fred_WALCL">—</div><div class="sub" id="fred_WALCL_sub">WALCL · betöltésre vár</div></div>
+ </div>
+ <div class="section">XRP-SZEMPONTÚ MAKROÉRTELMEZÉS</div><div class="card"><div id="macroInterpretation" class="value" style="font-size:14px">A makroadatok betöltése után jelenik meg. A rendszer nem tekinti automatikus XRP-jelzésnek a kamat-, inflációs vagy munkaerőpiaci változásokat.</div><p class="sub">Értelmezési keret: hozamok és dollár → globális likviditás/kockázatvállalás → BTC és kriptopiaci környezet → XRP relatív teljesítmény. Ez vizsgálandó hipotézis, nem bizonyított ok-okozati lánc.</p></div>
+ <div class="section">ADATFORRÁS ÉS KORLÁTOK</div><div class="card"><p class="sub">Forrás: Federal Reserve Bank of St. Louis – FRED API. A CPI/PCE/PPI indexeknél az alkalmazás az utolsó két havi értékből számol év/év változást. A GDP negyedéves, a hozamok napi, a segélykérelmek heti, a többi mutató eltérő gyakoriságú. A hiányzó adatot nem helyettesíti becsléssel.</p><p class="source">Dokumentáció: fred.stlouisfed.org/docs/api/fred/ · Frissítés: kézi vagy az alkalmazás frissítési gombjával.</p></div>
+ <div style="margin-top:12px"><button class="action" id="loadFred">Makroadatok lekérése</button> <span class="source" id="fredStatus">API-kulcs megadása után indítható.</span></div>
 </section>
 <section class="panel" id="fundamentals">
  <div class="section">INTÉZMÉNYI ÉS FUNDAMENTÁLIS FIGYELŐ</div><div class="card">
@@ -153,7 +183,31 @@ async function refresh(){
  set('updated','Frissítve: '+new Date().toLocaleString('hu-HU'));
  set('refreshStatus',ok+'/7 adatforrás elérhető · 60 mp frissítés');
 }
-document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');$(btn.dataset.tab).classList.add('active')}));
+
+const fredSeries=[['FEDFUNDS','Fed funds effektív kamat','%','level'],['CPIAUCSL','CPI infláció','%','yoy'],['CPILFESL','Core CPI','%','yoy'],['PCEPI','PCE infláció','%','yoy'],['PCEPILFE','Core PCE','%','yoy'],['PPIACO','PPI index','index','yoy'],['UNRATE','Munkanélküliség','%','level'],['PAYEMS','Foglalkoztatás','ezer fő','change'],['ICSA','Heti segélykérelmek','fő','level'],['JTSJOL','JOLTS álláshelyek','ezer','level'],['GDP','GDP','milliárd USD','level'],['DGS2','2 éves hozam','%','level'],['DGS10','10 éves hozam','%','level'],['WALCL','Fed mérleg','millió USD','level']];
+function fredKey(){return localStorage.getItem('xrp_fred_api_key')||''}
+function updateFredKeyState(){set('fredKeyState',fredKey()?'Kulcs elmentve ezen az eszközön':'Nincs beállítva')}
+$('saveFred').addEventListener('click',()=>{const k=$('fredKey').value.trim();if(!k){set('fredKeyState','Előbb illeszd be a kulcsot');return}localStorage.setItem('xrp_fred_api_key',k);$('fredKey').value='';updateFredKeyState();set('fredStatus','Kulcs mentve. Indítható az adatlekérés.')});
+$('clearFred').addEventListener('click',()=>{localStorage.removeItem('xrp_fred_api_key');$('fredKey').value='';updateFredKeyState();set('fredStatus','A helyi kulcs törölve.')});
+async function fredObs(id,key){const u='https://api.stlouisfed.org/fred/series/observations?series_id='+encodeURIComponent(id)+'&api_key='+encodeURIComponent(key)+'&file_type=json&sort_order=desc&limit=30';const j=await get(u);if(!j.observations)throw Error('Nincs observations');return j.observations.filter(o=>o.value!=='.').slice(0,30)}
+function prettyFred(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString('hu-HU',{maximumFractionDigits:2}):'—'}
+async function loadFred(){const key=fredKey();if(!key){set('fredStatus','Nincs elmentett API-kulcs.');return}set('fredStatus','FRED-adatok lekérése…');let good=0;const out={};await Promise.all(fredSeries.map(async([id,label,unit,mode])=>{try{const obs=await fredObs(id,key);if(!obs.length)throw Error('Nincs adat');let val=Number(obs[0].value),display=val,detail=obs[0].date+' · előző: '+prettyFred(obs[1]?.value??'—');if(mode==='yoy'&&obs.length>12){const prior=obs.find(o=>o.date===obs[12]?.date);const yearAgo=obs[12];if(yearAgo&&Number(yearAgo.value)!==0){display=(val/Number(yearAgo.value)-1)*100;detail=obs[0].date+' · év/év · előző havi adat: '+obs[1].date}}else if(mode==='change'&&obs[1]){display=val-Number(obs[1].value);detail=obs[0].date+' · változás: '+(display>=0?'+':'')+prettyFred(display)+' ezer fő'}set('fred_'+id,prettyFred(display)+(unit==='%'?'%':unit==='index'?'': ''));set('fred_'+id+'_sub',detail);out[id]={value:display,raw:val,date:obs[0].date,mode};good++}catch(e){set('fred_'+id,'Nem elérhető');set('fred_'+id+'_sub','FRED API / hálózati hiba');}}));
+ let notes=[];if(out.DGS10&&out.DGS2){const spread=out.DGS10.value-out.DGS2.value;notes.push('A 10–2 éves hozamkülönbség '+prettyFred(spread)+' százalékpont.')}if(out.UNRATE)notes.push('A munkanélküliségi ráta '+prettyFred(out.UNRATE.value)+'%.');if(out.FEDFUNDS)notes.push('Az effektív Fed funds ráta '+prettyFred(out.FEDFUNDS.value)+'%.');if(out.CPIAUCSL)notes.push('A CPI év/év változása '+prettyFred(out.CPIAUCSL.value)+'%.');set('macroInterpretation',notes.length?notes.join(' ')+ ' Ezek makrokörnyezeti tények; XRP-hatásuk megítéléséhez azonos időablakú XRP/BTC-, BTC-, DXY- és likviditási idősorokat is össze kell vetni.':'A makroadatok nem érkeztek meg. Ellenőrizd a kulcsot és a hálózati hozzáférést.');set('fredStatus',good+'/'+fredSeries.length+' idősor sikeresen lekérve · '+new Date().toLocaleTimeString('hu-HU'));}
+$('loadFred').addEventListener('click',loadFred);updateFredKeyState();
+
+document.querySelectorAll('.tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+const fredSeries=[['FEDFUNDS','Fed funds effektív kamat','%','level'],['CPIAUCSL','CPI infláció','%','yoy'],['CPILFESL','Core CPI','%','yoy'],['PCEPI','PCE infláció','%','yoy'],['PCEPILFE','Core PCE','%','yoy'],['PPIACO','PPI index','index','yoy'],['UNRATE','Munkanélküliség','%','level'],['PAYEMS','Foglalkoztatás','ezer fő','change'],['ICSA','Heti segélykérelmek','fő','level'],['JTSJOL','JOLTS álláshelyek','ezer','level'],['GDP','GDP','milliárd USD','level'],['DGS2','2 éves hozam','%','level'],['DGS10','10 éves hozam','%','level'],['WALCL','Fed mérleg','millió USD','level']];
+function fredKey(){return localStorage.getItem('xrp_fred_api_key')||''}
+function updateFredKeyState(){set('fredKeyState',fredKey()?'Kulcs elmentve ezen az eszközön':'Nincs beállítva')}
+$('saveFred').addEventListener('click',()=>{const k=$('fredKey').value.trim();if(!k){set('fredKeyState','Előbb illeszd be a kulcsot');return}localStorage.setItem('xrp_fred_api_key',k);$('fredKey').value='';updateFredKeyState();set('fredStatus','Kulcs mentve. Indítható az adatlekérés.')});
+$('clearFred').addEventListener('click',()=>{localStorage.removeItem('xrp_fred_api_key');$('fredKey').value='';updateFredKeyState();set('fredStatus','A helyi kulcs törölve.')});
+async function fredObs(id,key){const u='https://api.stlouisfed.org/fred/series/observations?series_id='+encodeURIComponent(id)+'&api_key='+encodeURIComponent(key)+'&file_type=json&sort_order=desc&limit=30';const j=await get(u);if(!j.observations)throw Error('Nincs observations');return j.observations.filter(o=>o.value!=='.').slice(0,30)}
+function prettyFred(v){const n=Number(v);return Number.isFinite(n)?n.toLocaleString('hu-HU',{maximumFractionDigits:2}):'—'}
+async function loadFred(){const key=fredKey();if(!key){set('fredStatus','Nincs elmentett API-kulcs.');return}set('fredStatus','FRED-adatok lekérése…');let good=0;const out={};await Promise.all(fredSeries.map(async([id,label,unit,mode])=>{try{const obs=await fredObs(id,key);if(!obs.length)throw Error('Nincs adat');let val=Number(obs[0].value),display=val,detail=obs[0].date+' · előző: '+prettyFred(obs[1]?.value??'—');if(mode==='yoy'&&obs.length>12){const prior=obs.find(o=>o.date===obs[12]?.date);const yearAgo=obs[12];if(yearAgo&&Number(yearAgo.value)!==0){display=(val/Number(yearAgo.value)-1)*100;detail=obs[0].date+' · év/év · előző havi adat: '+obs[1].date}}else if(mode==='change'&&obs[1]){display=val-Number(obs[1].value);detail=obs[0].date+' · változás: '+(display>=0?'+':'')+prettyFred(display)+' ezer fő'}set('fred_'+id,prettyFred(display)+(unit==='%'?'%':unit==='index'?'': ''));set('fred_'+id+'_sub',detail);out[id]={value:display,raw:val,date:obs[0].date,mode};good++}catch(e){set('fred_'+id,'Nem elérhető');set('fred_'+id+'_sub','FRED API / hálózati hiba');}}));
+ let notes=[];if(out.DGS10&&out.DGS2){const spread=out.DGS10.value-out.DGS2.value;notes.push('A 10–2 éves hozamkülönbség '+prettyFred(spread)+' százalékpont.')}if(out.UNRATE)notes.push('A munkanélküliségi ráta '+prettyFred(out.UNRATE.value)+'%.');if(out.FEDFUNDS)notes.push('Az effektív Fed funds ráta '+prettyFred(out.FEDFUNDS.value)+'%.');if(out.CPIAUCSL)notes.push('A CPI év/év változása '+prettyFred(out.CPIAUCSL.value)+'%.');set('macroInterpretation',notes.length?notes.join(' ')+ ' Ezek makrokörnyezeti tények; XRP-hatásuk megítéléséhez azonos időablakú XRP/BTC-, BTC-, DXY- és likviditási idősorokat is össze kell vetni.':'A makroadatok nem érkeztek meg. Ellenőrizd a kulcsot és a hálózati hozzáférést.');set('fredStatus',good+'/'+fredSeries.length+' idősor sikeresen lekérve · '+new Date().toLocaleTimeString('hu-HU'));}
+$('loadFred').addEventListener('click',loadFred);updateFredKeyState();
+
+document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));btn.classList.add('active');$(btn.dataset.tab).classList.add('active')}));
 $('refresh').addEventListener('click',refresh);refresh();setInterval(refresh,60000);
 if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
